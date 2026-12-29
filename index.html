@@ -13,25 +13,31 @@
   <style>
     :root {
       --bg-white: #FFFFFF;
-      --bg-sand: #F3ECE4;
-      --bg-cream-card: #F5EFE8;
+
+      /* Varianta 1: Salvie / Eucalipt pal (fără bej) */
+      --bg-topbar: #EBF2F1;
+      --bg-product-card: #F4F7F6;
+      --bg-footer: #EEF3F2;
+      --border-sage: #DCE6E4;
+
+      /* Tonuri păstrate strict pentru a se potrivi cu Hero & Banner studio */
       --hero-bg-tone: #ECE2DA;
 
       --btn-bg: #EDCECC;
       --btn-hover: #E3BDBA;
       --btn-text: #2B2522;
 
-      --accent-taupe: #8C7A6B;
+      --accent-taupe: #6E7F7D;
       --text-dark: #2B2522;
-      --text-muted: #6E655F;
-      --text-light: #9A8F87;
-      --border-soft: #EAE2D9;
+      --text-muted: #5F6866;
+      --text-light: #8A9492;
+      --border-soft: #E3ECEA;
 
       --font-serif: 'Frank Ruhl Libre', Georgia, serif;
       --font-sans: 'Assistant', system-ui, -apple-system, sans-serif;
 
       --container: 1280px;
-      --radius-md: 20px;
+      --radius-md: 18px;
       --radius-lg: 28px;
       --radius-pill: 999px;
       --shadow-soft: 0 10px 30px rgba(43, 37, 34, 0.05);
@@ -63,11 +69,11 @@
     }
 
     /* =========================================
-       1. TOP ANNOUNCEMENT BAR
+       1. TOP ANNOUNCEMENT BAR — SALVIE PAL
        ========================================= */
     .top-bar {
-      background-color: var(--bg-sand);
-      border-bottom: 1px solid var(--border-soft);
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-sage);
       padding: 9px 16px;
       text-align: center;
       font-size: 13px;
@@ -83,7 +89,7 @@
     }
 
     /* =========================================
-       2. NAVBAR
+       2. NAVBAR — ALB CURAT
        ========================================= */
     .navbar {
       position: sticky;
@@ -165,7 +171,7 @@
       transition: var(--transition);
     }
 
-    .icon-btn:hover { background-color: var(--bg-sand); }
+    .icon-btn:hover { background-color: var(--bg-topbar); }
 
     .cart-badge {
       position: absolute;
@@ -203,7 +209,7 @@
       gap: 12px;
       max-width: 680px;
       margin-inline: auto;
-      background: #FAF7F2;
+      background: var(--bg-product-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-pill);
       padding: 6px 18px 6px 8px;
@@ -327,7 +333,7 @@
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: var(--accent-taupe);
+      color: #8C7A6B;
       margin-bottom: 14px;
     }
 
@@ -342,7 +348,7 @@
 
     .hero-subtitle {
       font-size: 18.5px;
-      color: var(--text-muted);
+      color: #6E655F;
       margin-bottom: 30px;
       max-width: 400px;
     }
@@ -405,7 +411,7 @@
     }
 
     /* =========================================
-       5. CATEGORII — 3×2 în format 16:9 pentru Category 1..6.jpg
+       5. CATEGORII — STIL IDENTIC CU REFERINȚA (3x2 pătrat, titlu pe poză + buton לרכישה)
        ========================================= */
     .categories-section {
       background-color: var(--bg-white);
@@ -446,53 +452,88 @@
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px 24px;
+      gap: 24px;
     }
 
-    .category-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .category-card-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-cream-card);
-      border: 1px solid var(--border-soft);
+    .category-tile {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 12px;
+      background-color: var(--bg-product-card);
       transition: var(--transition);
     }
 
-    .category-card-box img {
+    .category-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
-      transition: transform 0.45s ease;
+      transition: transform 0.5s ease;
     }
 
-    .category-item:hover .category-card-box {
+    /* Scrim discret sus ca titlul alb să fie mereu foarte lizibil */
+    .category-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(32, 30, 28, 0.34) 0%,
+        rgba(32, 30, 28, 0.12) 34%,
+        rgba(32, 30, 28, 0) 60%
+      );
+      pointer-events: none;
+    }
+
+    .category-tile:hover {
       transform: translateY(-4px);
-      border-color: var(--btn-bg);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-hover);
     }
 
-    .category-item:hover .category-card-box img {
+    .category-tile:hover img {
       transform: scale(1.04);
     }
 
-    .category-name {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text-dark);
+    .category-tile-title {
+      position: absolute;
+      top: 26px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: clamp(24px, 2.3vw, 31px);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .category-tile-btn {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 8px 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .category-tile:hover .category-tile-btn {
+      background-color: var(--btn-hover);
     }
 
     /* =========================================
-       6. BEST SELLERS
+       6. BEST SELLERS — FUNDAL #F4F7F6 (SALVIE PAL)
        ========================================= */
     .bestsellers-section {
       padding: 64px 0 74px;
@@ -538,7 +579,7 @@
       position: relative;
       aspect-ratio: 4 / 4.4;
       border-radius: var(--radius-md);
-      background-color: var(--bg-cream-card);
+      background-color: var(--bg-product-card);
       border: 1px solid var(--border-soft);
       overflow: hidden;
       margin-bottom: 14px;
@@ -592,7 +633,7 @@
     }
 
     .quick-add-btn:hover { background-color: var(--btn-hover); }
-    .quick-add-btn.added { background-color: #D8E2DC; }
+    .quick-add-btn.added { background-color: #D4E4DF; }
 
     .product-info {
       text-align: right;
@@ -754,7 +795,7 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--text-dark);
-      background-color: var(--bg-sand);
+      background-color: var(--bg-topbar);
       padding: 5px 14px;
       border-radius: var(--radius-pill);
       margin-bottom: 16px;
@@ -776,11 +817,11 @@
     }
 
     /* =========================================
-       9. FOOTER
+       9. FOOTER — SALVIE PAL (#EEF3F2)
        ========================================= */
     .site-footer {
-      background-color: #FAF7F2;
-      border-top: 1px solid var(--border-soft);
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-sage);
       padding: 64px 0 32px;
     }
 
@@ -789,7 +830,7 @@
       grid-template-columns: 1.3fr 0.8fr 0.9fr 1.3fr;
       gap: 40px;
       padding-bottom: 48px;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-sage);
     }
 
     .footer-brand p {
@@ -833,7 +874,7 @@
       display: flex;
       align-items: center;
       background-color: var(--bg-white);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-sage);
       border-radius: var(--radius-pill);
       padding: 4px 16px 4px 4px;
       margin-bottom: 18px;
@@ -986,7 +1027,7 @@
       }
       .trust-item:last-child { border-bottom: none; }
 
-      .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .products-track { grid-auto-columns: calc((100% - 20px) / 2); }
       .catalog-banner-grid { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
       .carousel-arrow.prev { right: 6px; }
@@ -1003,7 +1044,7 @@
     }
 
     @media (max-width: 560px) {
-      .categories-grid { grid-template-columns: 1fr; gap: 20px; }
+      .categories-grid { grid-template-columns: 1fr; gap: 18px; }
       .products-track { grid-auto-columns: 78%; }
       .footer-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-ctas .btn { width: 100%; }
@@ -1120,7 +1161,7 @@
       </div>
     </section>
 
-    <!-- SECȚIUNEA 3: CATEGORII (3x2 în 16:9) -->
+    <!-- SECȚIUNEA 3: CATEGORII — 3x2 PĂTRATE, TITLU PE POZĂ + BUTON לרכישה -->
     <section class="categories-section" id="categories">
       <div class="container">
         <div class="section-header-row">
@@ -1129,52 +1170,46 @@
         </div>
 
         <div class="categories-grid">
-          <a href="#bestsellers" class="category-item">
-            <div class="category-card-box">
-              <img src="Category 1.jpg" alt="בגדי תינוקות" />
-            </div>
-            <span class="category-name">בגדי תינוקות</span>
+          <a href="#bestsellers" class="category-tile">
+            <img src="New_categoy 1.jpeg" alt="בגדי תינוקות" />
+            <span class="category-tile-title">בגדי תינוקות</span>
+            <span class="category-tile-btn">לרכישה</span>
           </a>
 
-          <a href="#bestsellers" class="category-item">
-            <div class="category-card-box">
-              <img src="Category 2.jpg" alt="שמיכות" />
-            </div>
-            <span class="category-name">שמיכות</span>
+          <a href="#bestsellers" class="category-tile">
+            <img src="New_categoy 2.jpeg" alt="שמיכות" />
+            <span class="category-tile-title">שמיכות</span>
+            <span class="category-tile-btn">לרכישה</span>
           </a>
 
-          <a href="#bestsellers" class="category-item">
-            <div class="category-card-box">
-              <img src="Category 3.jpg" alt="מצעים וסדינים" />
-            </div>
-            <span class="category-name">מצעים וסדינים</span>
+          <a href="#bestsellers" class="category-tile">
+            <img src="New_categoy 3.jpeg" alt="מצעים וסדינים" />
+            <span class="category-tile-title">מצעים וסדינים</span>
+            <span class="category-tile-btn">לרכישה</span>
           </a>
 
-          <a href="#bestsellers" class="category-item">
-            <div class="category-card-box">
-              <img src="Category 4.jpg" alt="מגבות ורחצה" />
-            </div>
-            <span class="category-name">מגבות ורחצה</span>
+          <a href="#bestsellers" class="category-tile">
+            <img src="New_categoy 4.jpeg" alt="מגבות ורחצה" />
+            <span class="category-tile-title">מגבות ורחצה</span>
+            <span class="category-tile-btn">לרכישה</span>
           </a>
 
-          <a href="#bestsellers" class="category-item">
-            <div class="category-card-box">
-              <img src="Category 5.jpg" alt="הנקה" />
-            </div>
-            <span class="category-name">הנקה</span>
+          <a href="#bestsellers" class="category-tile">
+            <img src="New_categoy 5.jpeg" alt="הנקה" />
+            <span class="category-tile-title">הנקה</span>
+            <span class="category-tile-btn">לרכישה</span>
           </a>
 
-          <a href="#bestsellers" class="category-item">
-            <div class="category-card-box">
-              <img src="Category 6.jpg" alt="חיתולי בד" />
-            </div>
-            <span class="category-name">חיתולי בד</span>
+          <a href="#bestsellers" class="category-tile">
+            <img src="New_categoy 6.jpeg" alt="חיתולי בד" />
+            <span class="category-tile-title">חיתולי בד</span>
+            <span class="category-tile-btn">לרכישה</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- SECȚIUNEA 4: BEST SELLERS -->
+    <!-- SECȚIUNEA 4: BEST SELLERS (Fundal #F4F7F6) -->
     <section class="bestsellers-section" id="bestsellers">
       <div class="container">
         <div class="section-header-center">
@@ -1364,7 +1399,7 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER — SALVIE PAL -->
   <footer class="site-footer" id="downloads">
     <div class="container">
       <div class="footer-grid">
