@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>צחית · מוצרי טקסטיל איכותיים לתינוקות</title>
+
+  <!-- Google Fonts gratuite cu suport complet pentru Ebraică -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-sand: #F3ECE4;
+      --bg-cream-card: #F5EFE8;
+      --hero-bg-tone: #ECE2DA;
+
+      --btn-bg: #EDCECC;
+      --btn-hover: #E3BDBA;
+      --btn-text: #2B2522;
+
+      --accent-taupe: #8C7A6B;
+      --text-dark: #2B2522;
+      --text-muted: #6E655F;
+      --text-light: #9A8F87;
+      --border-soft: #EAE2D9;
+
+      --font-serif: 'Frank Ruhl Libre', Georgia, serif;
+      --font-sans: 'Assistant', system-ui, -apple-system, sans-serif;
+
+      --container: 1280px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 10px 30px rgba(43, 37, 34, 0.05);
+      --shadow-hover: 0 16px 38px rgba(43, 37, 34, 0.09);
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* =========================================
+       1. TOP ANNOUNCEMENT BAR
+       ========================================= */
+    .top-bar {
+      background-color: var(--bg-sand);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .top-bar a {
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-inline: 4px;
+    }
+
+    /* =========================================
+       2. NAVBAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .navbar-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-dark);
+      white-space: nowrap;
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--btn-bg);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent-taupe); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover { background-color: var(--bg-sand); }
+
+    .cart-badge {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      min-width: 19px;
+      height: 19px;
+      padding-inline: 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid rgba(43, 37, 34, 0.14);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-badge.bump { transform: scale(1.25); }
+
+    .search-bar-overlay {
+      display: none;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 0;
+    }
+
+    .search-bar-overlay.open { display: block; }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 680px;
+      margin-inline: auto;
+      background: #FAF7F2;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 6px 18px 6px 8px;
+    }
+
+    .search-form input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    /* =========================================
+       BUTOANE (#EDCECC fără săgeți)
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 32px;
+      border-radius: var(--radius-pill);
+      font-size: 15.5px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      box-shadow: 0 6px 18px rgba(43, 37, 34, 0.09);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--text-dark);
+      border: 1.5px solid #DFC4C2;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline:hover {
+      background-color: #FFFFFF;
+      border-color: var(--btn-hover);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       3. HERO SECTION
+       ========================================= */
+    .hero-section {
+      padding: 18px 0 8px;
+      background-color: var(--bg-white);
+    }
+
+    .hero-container {
+      width: 100%;
+      max-width: 1360px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .hero-card {
+      position: relative;
+      height: 620px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--hero-bg-tone);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-media {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 78%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left 18%;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        270deg,
+        var(--hero-bg-tone) 0%,
+        var(--hero-bg-tone) 22%,
+        rgba(236, 226, 218, 0.85) 33%,
+        rgba(236, 226, 218, 0.14) 45%,
+        rgba(236, 226, 218, 0) 56%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 530px;
+      padding: 48px 72px 48px 24px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent-taupe);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 4.4vw, 56px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 18.5px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 400px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* =========================================
+       4. A DOUA SECȚIUNE — COMPACTĂ
+       ========================================= */
+    .trust-section {
+      background-color: var(--bg-white);
+      padding: 26px 0 8px;
+    }
+
+    .trust-wrapper {
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 24px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 24px;
+      border-inline-end: 1px solid var(--border-soft);
+    }
+
+    .trust-item:last-child { border-inline-end: none; }
+
+    .trust-icon-img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      margin-bottom: 8px;
+    }
+
+    .trust-text h3 {
+      font-family: var(--font-sans);
+      font-size: 18.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: var(--text-dark);
+    }
+
+    .trust-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* =========================================
+       5. CATEGORII — 3×2 în format 16:9 pentru Category 1..6.jpg
+       ========================================= */
+    .categories-section {
+      background-color: var(--bg-white);
+      padding: 38px 0 68px;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .browse-all-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--btn-text);
+      background-color: var(--btn-bg);
+      padding: 9px 22px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .browse-all-link:hover {
+      background-color: var(--btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 24px;
+    }
+
+    .category-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .category-card-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream-card);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    .category-card-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s ease;
+    }
+
+    .category-item:hover .category-card-box {
+      transform: translateY(-4px);
+      border-color: var(--btn-bg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .category-item:hover .category-card-box img {
+      transform: scale(1.04);
+    }
+
+    .category-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* =========================================
+       6. BEST SELLERS
+       ========================================= */
+    .bestsellers-section {
+      padding: 64px 0 74px;
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .section-header-center {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header-center p {
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-size: 16px;
+    }
+
+    .carousel-wrapper { position: relative; }
+
+    .products-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 72px) / 4);
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 8px 4px 16px;
+    }
+
+    .products-track::-webkit-scrollbar { display: none; }
+
+    .product-card {
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream-card);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 18px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.04) brightness(1.01);
+      transition: transform 0.45s ease;
+    }
+
+    .product-media img.is-portrait-cutout {
+      padding: 14px 14px 0;
+      object-position: center bottom;
+    }
+
+    .product-card:hover .product-media img { transform: scale(1.05); }
+
+    .quick-add-btn {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(43, 37, 34, 0.14);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 3;
+    }
+
+    .product-card:hover .quick-add-btn,
+    .quick-add-btn:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quick-add-btn:hover { background-color: var(--btn-hover); }
+    .quick-add-btn.added { background-color: #D8E2DC; }
+
+    .product-info {
+      text-align: right;
+      padding-inline: 4px;
+    }
+
+    .product-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: var(--transition);
+    }
+
+    .carousel-arrow:hover {
+      background-color: var(--btn-bg);
+      border-color: var(--btn-bg);
+    }
+
+    .carousel-arrow.prev { right: -18px; }
+    .carousel-arrow.next { left: -18px; }
+
+    /* =========================================
+       7. SECȚIUNEA 5 — BANNER STUDIO
+       ========================================= */
+    .story-section {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 37vw, 600px);
+      background: linear-gradient(180deg, #ECDAC4 0%, #EAD8C1 60%, #E6D2BB 100%);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .story-bg-wrap {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      pointer-events: none;
+    }
+
+    .story-bg-wrap img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%);
+    }
+
+    .story-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .story-content {
+      max-width: 400px;
+      padding-block: 40px;
+    }
+
+    .story-content .section-title {
+      margin-bottom: 14px;
+    }
+
+    .story-divider {
+      width: 46px;
+      height: 2px;
+      background-color: rgba(43, 37, 34, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .story-content p {
+      font-size: 16.5px;
+      color: #4D433C;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .story-content .btn-primary {
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      box-shadow: none;
+      border: none;
+    }
+
+    .story-content .btn-primary:hover {
+      background-color: #FAF6F1;
+      box-shadow: none;
+    }
+
+    /* =========================================
+       8. כל הקטלוג בעמוד אחד (Fundal ALB, fără umbră)
+       ========================================= */
+    .catalog-banner-section {
+      padding: 74px 0;
+      background-color: var(--bg-white);
+    }
+
+    .catalog-banner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 56px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: none;
+    }
+
+    .catalog-banner-section .btn-primary {
+      box-shadow: none;
+    }
+
+    .catalog-banner-media {
+      border-radius: var(--radius-md);
+      aspect-ratio: 4 / 3.4;
+      overflow: hidden;
+    }
+
+    .catalog-banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .catalog-banner-content { padding-inline: 12px; }
+
+    .catalog-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      background-color: var(--bg-sand);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .catalog-banner-content .section-title { margin-bottom: 14px; }
+
+    .catalog-banner-content p {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 440px;
+    }
+
+    .catalog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================
+       9. FOOTER
+       ========================================= */
+    .site-footer {
+      background-color: #FAF7F2;
+      border-top: 1px solid var(--border-soft);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 0.9fr 1.3fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .footer-brand p {
+      margin-top: 16px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 280px;
+      line-height: 1.65;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover { color: var(--text-dark); }
+
+    .newsletter-text {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 4px 16px 4px 4px;
+      margin-bottom: 18px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-dark);
+      min-width: 0;
+    }
+
+    .newsletter-form button {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .newsletter-form button:hover { background-color: var(--btn-hover); }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background-color: var(--text-dark);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 1180px) {
+      .hero-card { height: 550px; }
+      .hero-content { padding: 40px 48px 40px 24px; }
+      .story-content { max-width: 360px; }
+    }
+
+    @media (max-width: 1100px) {
+      .nav-links { gap: 18px; }
+      .products-track { grid-auto-columns: calc((100% - 48px) / 3); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-card {
+        height: auto;
+        flex-direction: column-reverse;
+      }
+      .hero-media {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .hero-media img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+      .hero-card::before { display: none; }
+      .hero-content {
+        max-width: 100%;
+        width: 100%;
+        padding: 30px 24px 36px;
+        text-align: center;
+      }
+      .hero-subtitle { margin-inline: auto; }
+      .hero-ctas { justify-content: center; }
+
+      .story-section {
+        height: auto;
+        flex-direction: column-reverse;
+      }
+      .story-bg-wrap {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .story-bg-wrap img {
+        width: 100%;
+        height: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .story-content {
+        max-width: 100%;
+        text-align: center;
+        padding-block: 36px;
+      }
+      .story-divider { margin-inline: auto; }
+    }
+
+    @media (max-width: 920px) {
+      .navbar-inner { flex-wrap: wrap; padding-block: 10px; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
+
+    @media (max-width: 860px) {
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-item {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 18px 16px;
+      }
+      .trust-item:last-child { border-bottom: none; }
+
+      .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+      .products-track { grid-auto-columns: calc((100% - 20px) / 2); }
+      .catalog-banner-grid { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+      .carousel-arrow.prev { right: 6px; }
+      .carousel-arrow.next { left: 6px; }
+    }
+
+    @media (hover: none) {
+      .quick-add-btn {
+        opacity: 1;
+        transform: translateY(0);
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .categories-grid { grid-template-columns: 1fr; gap: 20px; }
+      .products-track { grid-auto-columns: 78%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-ctas .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    קטלוג המוצרים של צחית לחנויות ומשווקים ·
+    <a href="#catalog-full">לצפייה בקטלוג המלא</a> ·
+    <a href="#downloads">איזור הורדות לחנויות</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand-logo" aria-label="צחית - דף הבית">
+        <img src="logo.png" alt="צחית - מוצרי טקסטיל איכותיים לתינוקות" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#categories">בגדי תינוקות</a></li>
+        <li><a href="#categories">שמיכות</a></li>
+        <li><a href="#categories">מצעים וסדינים</a></li>
+        <li><a href="#categories">מגבות ורחצה</a></li>
+        <li><a href="#categories">הנקה</a></li>
+        <li><a href="#categories">חיתולי בד</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="חיפוש מוצרים">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+
+        <a href="javascript:void(0)" onclick="showToast('בסל שלך כרגע ' + cartTotal + ' מוצרים')" class="icon-btn" aria-label="סל קניות">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="search-bar-overlay" id="searchOverlay">
+      <div class="container">
+        <form class="search-form" onsubmit="event.preventDefault(); showToast('חיפוש: ' + this.q.value);">
+          <input type="search" name="q" placeholder="חפשו בגדי תינוקות, שמיכות, סדינים..." />
+          <button type="submit" class="btn btn-primary" style="padding: 9px 22px; font-size: 14px;">חיפוש</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-card">
+          <div class="hero-media">
+            <img src="hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
+          </div>
+
+          <div class="hero-content">
+            <span class="hero-eyebrow">צחית · TEXTILE</span>
+            <h1 class="hero-title">רכות שמתחילה מהיום הראשון</h1>
+            <p class="hero-subtitle">טקסטיל איכותי לתינוקות – לחנויות ולמשווקים</p>
+
+            <div class="hero-ctas">
+              <a href="#bestsellers" class="btn btn-primary">לרכישה והנמכרים ביותר</a>
+              <a href="#categories" class="btn btn-outline">לקטלוג המוצרים</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A DOUA SECȚIUNE — COMPACTĂ -->
+    <section class="trust-section" aria-label="היתרונות שלנו">
+      <div class="container">
+        <div class="trust-wrapper">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <img class="trust-icon-img" src="Eco icon.png" alt="כותנה רכה ונעימה" />
+              <div class="trust-text">
+                <h3>כותנה רכה ונעימה</h3>
+                <p>בדים שנבחרו לעור של תינוקות</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <img class="trust-icon-img" src="Delivery icon.png" alt="אספקה לחנויות" />
+              <div class="trust-text">
+                <h3>אספקה לחנויות</h3>
+                <p>הזמנות לחנויות ומשווקים בכל הארץ</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <img class="trust-icon-img" src="Package icon.png" alt="קטלוג מסודר לפי קטגוריות" />
+              <div class="trust-text">
+                <h3>קטלוג מסודר לפי קטגוריות</h3>
+                <p>כל מוצר עם מק"ט, מידות וצבעים</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECȚIUNEA 3: CATEGORII (3x2 în 16:9) -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title">קנייה לפי קטגוריה</h2>
+          <a href="#catalog-full" class="browse-all-link">לכל הקטגוריות</a>
+        </div>
+
+        <div class="categories-grid">
+          <a href="#bestsellers" class="category-item">
+            <div class="category-card-box">
+              <img src="Category 1.jpg" alt="בגדי תינוקות" />
+            </div>
+            <span class="category-name">בגדי תינוקות</span>
+          </a>
+
+          <a href="#bestsellers" class="category-item">
+            <div class="category-card-box">
+              <img src="Category 2.jpg" alt="שמיכות" />
+            </div>
+            <span class="category-name">שמיכות</span>
+          </a>
+
+          <a href="#bestsellers" class="category-item">
+            <div class="category-card-box">
+              <img src="Category 3.jpg" alt="מצעים וסדינים" />
+            </div>
+            <span class="category-name">מצעים וסדינים</span>
+          </a>
+
+          <a href="#bestsellers" class="category-item">
+            <div class="category-card-box">
+              <img src="Category 4.jpg" alt="מגבות ורחצה" />
+            </div>
+            <span class="category-name">מגבות ורחצה</span>
+          </a>
+
+          <a href="#bestsellers" class="category-item">
+            <div class="category-card-box">
+              <img src="Category 5.jpg" alt="הנקה" />
+            </div>
+            <span class="category-name">הנקה</span>
+          </a>
+
+          <a href="#bestsellers" class="category-item">
+            <div class="category-card-box">
+              <img src="Category 6.jpg" alt="חיתולי בד" />
+            </div>
+            <span class="category-name">חיתולי בד</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECȚIUNEA 4: BEST SELLERS -->
+    <section class="bestsellers-section" id="bestsellers">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title">הנמכרים ביותר</h2>
+          <p>המוצרים האהובים ביותר על ההורים והחנויות</p>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow prev" id="btnPrev" aria-label="הקודם">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+
+          <div class="products-track" id="productsTrack">
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 2.jpg" alt="זוג אוברולים" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'זוג אוברולים')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">זוג אוברולים</h3>
+                <div class="product-price">₪129</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 9.jpg" alt="שמיכת אינטרלוק" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'שמיכת אינטרלוק')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">שמיכת אינטרלוק</h3>
+                <div class="product-price">₪98</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 8.jpg" alt="סדינית הפלא" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'סדינית הפלא')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">סדינית הפלא</h3>
+                <div class="product-price">₪75</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 7.jpg" alt="מגבת קפוצ'ון" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'מגבת קפוצ׳ון')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">מגבת קפוצ'ון</h3>
+                <div class="product-price">₪115</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img class="is-portrait-cutout" src="best seller 6.jpg" alt="סינר הנקה" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'סינר הנקה')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">סינר הנקה</h3>
+                <div class="product-price">₪95</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 5.jpg" alt="חמישיית חיתולי טטרה איכותיים במיוחד" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'חמישיית חיתולי טטרה איכותיים במיוחד')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">חמישיית חיתולי טטרה איכותיים במיוחד</h3>
+                <div class="product-price">₪89</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 4.jpg" alt="זוג אוברולים וופל" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'זוג אוברולים וופל')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">זוג אוברולים וופל</h3>
+                <div class="product-price">₪135</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 3.jpg" alt="שמיכת ופל דו צדדית" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'שמיכת ופל דו צדדית')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">שמיכת ופל דו צדדית</h3>
+                <div class="product-price">₪105</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img src="best seller 1.jpg" alt="מצעים + מגן מיטה" />
+                <button class="quick-add-btn" onclick="addToCart(event, this, 'מצעים + מגן מיטה')">
+                  <span>הוספה לסל</span>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">מצעים + מגן מיטה</h3>
+                <div class="product-price">₪249</div>
+              </div>
+            </article>
+          </div>
+
+          <button class="carousel-arrow next" id="btnNext" aria-label="הבא">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECȚIUNEA 5: נעים להכיר, צחית -->
+    <section class="story-section">
+      <div class="story-bg-wrap">
+        <img
+          src="Baby_textile_products_studio_banner.jpg"
+          alt="שמיכות, מגבות ומוצרי טקסטיל לתינוקות צחית"
+        />
+      </div>
+
+      <div class="container">
+        <div class="story-content">
+          <h2 class="section-title">נעים להכיר, צחית</h2>
+          <div class="story-divider"></div>
+          <p>
+            צחית מעצבת טקסטיל לתינוקות: בגדי גוף ואוברולים, שמיכות, מצעים, מגבות,
+            סינרי הנקה וחיתולי בד. כל מוצר מגיע במגוון צבעים והדפסים, באריזה מוכנה למדף.
+          </p>
+          <a href="#categories" class="btn btn-primary">לשמיכות שלנו</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECȚIUNEA 6: כל הקטלוג בעמוד אחד (Fundal ALB, fără umbră) -->
+    <section class="catalog-banner-section" id="catalog-full">
+      <div class="container">
+        <div class="catalog-banner-grid">
+          <div class="catalog-banner-media">
+            <img src="muslins image.jpg" alt="כל הקטלוג בעמוד אחד" />
+          </div>
+
+          <div class="catalog-banner-content">
+            <span class="catalog-eyebrow">לבעלי חנויות ומשווקים</span>
+            <h2 class="section-title">כל הקטלוג בעמוד אחד</h2>
+            <p>
+              תמונה, שם מוצר, מק"ט וקטגוריה – מסודר להורדה, להדפסה או לשליחה ללקוח.
+            </p>
+
+            <div class="catalog-actions">
+              <a href="#bestsellers" class="btn btn-primary">לקטלוג המעוצב</a>
+              <a href="#downloads" class="btn btn-outline">תמונות לחנויות</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="downloads">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <img src="logo.png" alt="צחית" />
+          </a>
+          <p>
+            מוצרי טקסטיל איכותיים לתינוקות: בגדים, שמיכות, מצעים, מגבות וחיתולי בד, לחנויות ולמשווקים.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>קטגוריות</h4>
+          <ul class="footer-links">
+            <li><a href="#categories">בגדי תינוקות</a></li>
+            <li><a href="#categories">שמיכות</a></li>
+            <li><a href="#categories">מצעים וסדינים</a></li>
+            <li><a href="#categories">מגבות ורחצה</a></li>
+            <li><a href="#categories">הנקה</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>עוד</h4>
+          <ul class="footer-links">
+            <li><a href="#categories">חיתולי בד</a></li>
+            <li><a href="#bestsellers">לעגלה ולטיול</a></li>
+            <li><a href="#bestsellers">צעצועים ומתנות</a></li>
+            <li><a href="#catalog-full">קטלוג מוצרים</a></li>
+            <li><a href="#catalog-full">קטלוג להדפסה (PDF)</a></li>
+            <li><a href="#downloads">איזור הורדות לחנויות</a></li>
+            <li><a href="#downloads">צור קשר</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>הצטרפו לרשימת העדכונים</h4>
+          <p class="newsletter-text">קולקציות חדשות ישירות למייל</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('תודה! נרשמת לרשימת העדכונים');">
+            <input type="email" required placeholder="כתובת מייל" />
+            <button type="submit">הרשמה</button>
+          </form>
+          <div class="footer-contact">
+            <span>טלפון: 000-0000000 (לדוגמה)</span>
+            <span>וואטסאפ: 000-0000000 (לדוגמה)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© צחית · כל הזכויות שמורות</span>
+        <span>התמונות בדף סופקו על ידי צחית + תמונות אווירה</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const searchToggle = document.getElementById('searchToggle');
+    const searchOverlay = document.getElementById('searchOverlay');
+    searchToggle.addEventListener('click', () => {
+      searchOverlay.classList.toggle('open');
+      if (searchOverlay.classList.contains('open')) {
+        searchOverlay.querySelector('input').focus();
+      }
+    });
+
+    let cartTotal = 0;
+    const cartCountEl = document.getElementById('cartCount');
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function addToCart(event, btn, productName) {
+      event.stopPropagation();
+
+      cartTotal += 1;
+      cartCountEl.textContent = cartTotal;
+      cartCountEl.classList.remove('bump');
+      void cartCountEl.offsetWidth;
+      cartCountEl.classList.add('bump');
+
+      const label = btn.querySelector('span');
+      const originalText = label.textContent;
+      btn.classList.add('added');
+      label.textContent = 'נוסף לסל ✓';
+      showToast(`"${productName}" נוסף לסל הקניות`);
+
+      setTimeout(() => {
+        btn.classList.remove('added');
+        label.textContent = originalText;
+      }, 1500);
+    }
+
+    const track = document.getElementById('productsTrack');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    function getStep() {
+      const card = track.querySelector('.product-card');
+      return card ? card.offsetWidth + 24 : 320;
+    }
+
+    btnNext.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
+
+    btnPrev.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
