@@ -261,28 +261,34 @@
     }
 
     /* =========================================
-       3. HERO SECTION — ACEEAȘI CULOARE SALVIE CA `New_Hero.jpg` + PRODUSE MARI ȘI SPRE CENTRU
+       3. HERO SECTION — FULL WIDTH + ELEMENTE ȘI TEXT APROPIATE SPRE MIJLOC
        ========================================= */
     .hero-section {
       position: relative;
       width: 100%;
-      height: clamp(520px, 41vw, 660px);
-      /* Potrivire exactă pe nuanța salvie-eucalipt din New_Hero.jpg */
+      height: clamp(520px, 41vw, 640px);
       background: linear-gradient(180deg, #D5E1DF 0%, #D7E2E0 62%, #CFDAD8 100%);
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      height: 100%;
+      margin-inline: auto;
+      padding-inline: 24px;
       display: flex;
       align-items: center;
-      overflow: hidden;
     }
 
     .hero-media {
       position: absolute;
       top: 0;
       bottom: 0;
-      /* Mută produsele ușor spre mijloc, departe de marginea extremă stângă */
-      left: clamp(0px, 6.5vw, 130px);
+      left: 0;
       height: 100%;
       width: auto;
-      max-width: 100%;
       pointer-events: none;
     }
 
@@ -291,22 +297,18 @@
       width: auto;
       max-width: none;
       object-fit: contain;
-      /* Zoom 1.22x focalizat pe stander, pături și cutia cadou -> detalii mai mari, zero tăiere */
       transform: scale(1.22);
-      transform-origin: 32% 62%;
-      /* Estompare lină pe ambele margini (ascunde perdeaua din stânga și îmbină perfect spre text) */
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 96%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 96%);
-    }
-
-    .hero-section .container {
-      position: relative;
-      z-index: 2;
+      transform-origin: 28% 62%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 74%, transparent 94%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 74%, transparent 94%);
     }
 
     .hero-content {
+      position: relative;
+      z-index: 2;
       max-width: 470px;
-      padding: 44px 36px 44px 0;
+      padding-block: 40px;
+      padding-inline-start: 44px;
     }
 
     .hero-eyebrow {
@@ -955,9 +957,8 @@
        RESPONSIVE
        ========================================= */
     @media (max-width: 1280px) {
-      .hero-media { left: 0; }
       .hero-media img { transform: scale(1.14); }
-      .hero-content { max-width: 410px; padding-inline-start: 16px; }
+      .hero-content { max-width: 420px; padding-inline-start: 20px; }
     }
 
     @media (max-width: 1180px) {
@@ -971,9 +972,11 @@
     }
 
     @media (max-width: 960px) {
-      .hero-section {
+      .hero-section { height: auto; }
+      .hero-stage {
         height: auto;
         flex-direction: column-reverse;
+        padding-inline: 0;
       }
       .hero-media {
         position: relative;
@@ -991,7 +994,7 @@
       .hero-content {
         max-width: 100%;
         text-align: center;
-        padding: 36px 0;
+        padding: 36px 24px;
       }
       .hero-subtitle { margin-inline: auto; }
       .hero-ctas { justify-content: center; }
@@ -1120,13 +1123,13 @@
   </header>
 
   <main>
-    <!-- HERO SECTION — FULL WIDTH CU `New_Hero.jpg` -->
+    <!-- HERO SECTION — FULL WIDTH + GRUPAT SPRE MIJLOC -->
     <section class="hero-section">
-      <div class="hero-media">
-        <img src="New_Hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
-      </div>
+      <div class="hero-stage">
+        <div class="hero-media">
+          <img src="New_Hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
+        </div>
 
-      <div class="container">
         <div class="hero-content">
           <span class="hero-eyebrow">צחית · TEXTILE</span>
           <h1 class="hero-title">רכות שמתחילה מהיום הראשון</h1>
