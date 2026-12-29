@@ -261,7 +261,7 @@
     }
 
     /* =========================================
-       3. HERO SECTION — FULL WIDTH + ELEMENTE ȘI TEXT APROPIATE SPRE MIJLOC
+       3. HERO SECTION — DESKTOP IDENTIC (`New_Hero.jpg`), MOBIL CU PNG (`New_Hero.png`)
        ========================================= */
     .hero-section {
       position: relative;
@@ -290,6 +290,11 @@
       height: 100%;
       width: auto;
       pointer-events: none;
+    }
+
+    .hero-media picture {
+      display: block;
+      height: 100%;
     }
 
     .hero-media img {
@@ -691,7 +696,7 @@
     .carousel-arrow.next { left: -18px; }
 
     /* =========================================
-       7. SECȚIUNEA 5 — נעים להכיר, צחית (`Baby_textile_products_studio_banner.jpg`)
+       7. SECȚIUNEA 5 — DESKTOP IDENTIC (`Baby_textile_products_studio_banner.jpg`), MOBIL CU PNG (`Baby_textile_products_studio_banner.png`)
        ========================================= */
     .story-section {
       position: relative;
@@ -712,6 +717,11 @@
       width: auto;
       max-width: 100%;
       pointer-events: none;
+    }
+
+    .story-bg-wrap picture {
+      display: block;
+      height: 100%;
     }
 
     .story-bg-wrap img {
@@ -972,6 +982,7 @@
     }
 
     @media (max-width: 960px) {
+      /* MOBIL HERO: Încarcă automat New_Hero.png (transparent) și îl centrează curat */
       .hero-section { height: auto; }
       .hero-stage {
         height: auto;
@@ -982,23 +993,37 @@
         position: relative;
         left: 0;
         width: 100%;
-        height: auto;
+        aspect-ratio: 4 / 3.2;
+        padding-bottom: 16px;
+        overflow: hidden;
+      }
+      .hero-media picture {
+        width: 100%;
+        height: 100%;
       }
       .hero-media img {
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
+        object-position: 16% bottom;
         transform: none;
         -webkit-mask-image: none;
         mask-image: none;
+        filter: drop-shadow(0 14px 18px rgba(43, 37, 34, 0.12));
       }
       .hero-content {
         max-width: 100%;
         text-align: center;
-        padding: 36px 24px;
+        padding: 34px 24px 12px;
       }
-      .hero-subtitle { margin-inline: auto; }
-      .hero-ctas { justify-content: center; }
+      .hero-subtitle { margin-inline: auto; margin-bottom: 24px; }
+      .hero-ctas {
+        justify-content: center;
+        max-width: 340px;
+        margin-inline: auto;
+      }
 
+      /* MOBIL SECȚIUNEA 5: Încarcă automat Baby_textile_products_studio_banner.png (transparent) și îl centrează */
       .story-section {
         height: auto;
         flex-direction: column-reverse;
@@ -1007,17 +1032,24 @@
         position: relative;
         width: 100%;
         height: auto;
+        padding: 0 12px 24px;
+      }
+      .story-bg-wrap picture {
+        width: 100%;
+        height: auto;
       }
       .story-bg-wrap img {
         width: 100%;
         height: auto;
+        object-fit: contain;
         -webkit-mask-image: none;
         mask-image: none;
+        filter: drop-shadow(0 14px 18px rgba(43, 37, 34, 0.12));
       }
       .story-content {
         max-width: 100%;
         text-align: center;
-        padding-block: 36px;
+        padding: 36px 0 16px;
       }
       .story-divider { margin-inline: auto; }
     }
@@ -1036,6 +1068,7 @@
     }
 
     @media (max-width: 860px) {
+      .top-bar { font-size: 12px; padding: 8px 12px; line-height: 1.5; }
       .trust-grid { grid-template-columns: 1fr; }
       .trust-item {
         border-inline-end: none;
@@ -1123,11 +1156,14 @@
   </header>
 
   <main>
-    <!-- HERO SECTION — FULL WIDTH + GRUPAT SPRE MIJLOC -->
+    <!-- HERO SECTION — Desktop: New_Hero.jpg | Mobile: New_Hero.png -->
     <section class="hero-section">
       <div class="hero-stage">
         <div class="hero-media">
-          <img src="New_Hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
+          <picture>
+            <source media="(max-width: 960px)" srcset="New_Hero.png" />
+            <img src="New_Hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
+          </picture>
         </div>
 
         <div class="hero-content">
@@ -1176,7 +1212,7 @@
       </div>
     </section>
 
-    <!-- SECȚIUNEA 3: CATEGORII — CARDURI MAI MARI (`New category 1..6.jpeg`) -->
+    <!-- SECȚIUNEA 3: CATEGORII -->
     <section class="categories-section" id="categories">
       <div class="categories-container">
         <div class="section-header-row">
@@ -1224,7 +1260,7 @@
       </div>
     </section>
 
-    <!-- SECȚIUNEA 4: BEST SELLERS (Fundal #F4F7F6) -->
+    <!-- SECȚIUNEA 4: BEST SELLERS -->
     <section class="bestsellers-section" id="bestsellers">
       <div class="container">
         <div class="section-header-center">
@@ -1367,13 +1403,13 @@
       </div>
     </section>
 
-    <!-- SECȚIUNEA 5: נעים להכיר, צחית — CU `Baby_textile_products_studio_banner.jpg` -->
+    <!-- SECȚIUNEA 5: נעים להכיר, צחית — Desktop: .jpg | Mobile: .png -->
     <section class="story-section">
       <div class="story-bg-wrap">
-        <img
-          src="Baby_textile_products_studio_banner.jpg"
-          alt="שמיכות, מגבות ומוצרי טקסטיל לתינוקות צחית"
-        />
+        <picture>
+          <source media="(max-width: 960px)" srcset="Baby_textile_products_studio_banner.png" />
+          <img src="Baby_textile_products_studio_banner.jpg" alt="שמיכות, מגבות ומוצרי טקסטיל לתינוקות צחית" />
+        </picture>
       </div>
 
       <div class="container">
