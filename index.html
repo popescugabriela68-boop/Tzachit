@@ -14,14 +14,11 @@
     :root {
       --bg-white: #FFFFFF;
 
-      /* Varianta 1: Salvie / Eucalipt pal (fără bej) */
+      /* Varianta 1: Salvie / Eucalipt pal */
       --bg-topbar: #EBF2F1;
       --bg-product-card: #F4F7F6;
       --bg-footer: #EEF3F2;
       --border-sage: #DCE6E4;
-
-      /* Tonuri păstrate strict pentru a se potrivi cu Hero & Banner studio */
-      --hero-bg-tone: #ECE2DA;
 
       --btn-bg: #EDCECC;
       --btn-hover: #E3BDBA;
@@ -89,7 +86,7 @@
     }
 
     /* =========================================
-       2. NAVBAR — ALB CURAT
+       2. NAVBAR
        ========================================= */
     .navbar {
       position: sticky;
@@ -264,68 +261,52 @@
     }
 
     /* =========================================
-       3. HERO SECTION
+       3. HERO SECTION — ACEEAȘI CULOARE SALVIE CA `New_Hero.jpg` + PRODUSE MARI ȘI SPRE CENTRU
        ========================================= */
     .hero-section {
-      padding: 18px 0 8px;
-      background-color: var(--bg-white);
-    }
-
-    .hero-container {
-      width: 100%;
-      max-width: 1360px;
-      margin-inline: auto;
-      padding-inline: 24px;
-    }
-
-    .hero-card {
       position: relative;
-      height: 620px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background-color: var(--hero-bg-tone);
-      box-shadow: var(--shadow-soft);
+      width: 100%;
+      height: clamp(520px, 41vw, 660px);
+      /* Potrivire exactă pe nuanța salvie-eucalipt din New_Hero.jpg */
+      background: linear-gradient(180deg, #D5E1DF 0%, #D7E2E0 62%, #CFDAD8 100%);
       display: flex;
       align-items: center;
+      overflow: hidden;
     }
 
     .hero-media {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 0;
-      width: 78%;
+      /* Mută produsele ușor spre mijloc, departe de marginea extremă stângă */
+      left: clamp(0px, 6.5vw, 130px);
       height: 100%;
+      width: auto;
+      max-width: 100%;
       pointer-events: none;
     }
 
     .hero-media img {
-      width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: left 18%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      /* Zoom 1.22x focalizat pe stander, pături și cutia cadou -> detalii mai mari, zero tăiere */
+      transform: scale(1.22);
+      transform-origin: 32% 62%;
+      /* Estompare lină pe ambele margini (ascunde perdeaua din stânga și îmbină perfect spre text) */
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 96%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 96%);
     }
 
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        270deg,
-        var(--hero-bg-tone) 0%,
-        var(--hero-bg-tone) 22%,
-        rgba(236, 226, 218, 0.85) 33%,
-        rgba(236, 226, 218, 0.14) 45%,
-        rgba(236, 226, 218, 0) 56%
-      );
+    .hero-section .container {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 530px;
-      padding: 48px 72px 48px 24px;
+      max-width: 470px;
+      padding: 44px 36px 44px 0;
     }
 
     .hero-eyebrow {
@@ -333,7 +314,7 @@
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: #8C7A6B;
+      color: #546664;
       margin-bottom: 14px;
     }
 
@@ -348,15 +329,37 @@
 
     .hero-subtitle {
       font-size: 18.5px;
-      color: #6E655F;
+      color: #465250;
       margin-bottom: 30px;
-      max-width: 400px;
+      max-width: 390px;
     }
 
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .hero-ctas .btn-primary {
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      box-shadow: none;
+    }
+
+    .hero-ctas .btn-primary:hover {
+      background-color: #F4F7F6;
+      box-shadow: none;
+    }
+
+    .hero-ctas .btn-outline {
+      background-color: rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(43, 37, 34, 0.28);
+      color: var(--text-dark);
+    }
+
+    .hero-ctas .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.72);
+      border-color: var(--text-dark);
     }
 
     /* =========================================
@@ -364,7 +367,7 @@
        ========================================= */
     .trust-section {
       background-color: var(--bg-white);
-      padding: 26px 0 8px;
+      padding: 28px 0 8px;
     }
 
     .trust-wrapper {
@@ -411,18 +414,25 @@
     }
 
     /* =========================================
-       5. CATEGORII — STIL IDENTIC CU REFERINȚA (3x2 pătrat, titlu pe poză + buton לרכישה)
+       5. CATEGORII — CARDURI MAI MARI (`New category 1..6.jpeg`)
        ========================================= */
     .categories-section {
       background-color: var(--bg-white);
-      padding: 38px 0 68px;
+      padding: 44px 0 74px;
+    }
+
+    .categories-container {
+      width: 100%;
+      max-width: 1380px;
+      margin-inline: auto;
+      padding-inline: 24px;
     }
 
     .section-header-row {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
       gap: 16px;
     }
 
@@ -452,14 +462,14 @@
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .category-tile {
       position: relative;
       display: block;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
+      aspect-ratio: 1 / 1.04;
+      border-radius: 16px;
       overflow: hidden;
       background-color: var(--bg-product-card);
       transition: var(--transition);
@@ -473,7 +483,6 @@
       transition: transform 0.5s ease;
     }
 
-    /* Scrim discret sus ca titlul alb să fie mereu foarte lizibil */
     .category-tile::before {
       content: '';
       position: absolute;
@@ -499,13 +508,13 @@
 
     .category-tile-title {
       position: absolute;
-      top: 26px;
+      top: 28px;
       left: 20px;
       right: 20px;
       z-index: 2;
       text-align: center;
       font-family: var(--font-sans);
-      font-size: clamp(24px, 2.3vw, 31px);
+      font-size: clamp(26px, 2.4vw, 34px);
       font-weight: 700;
       color: #FFFFFF;
       line-height: 1.15;
@@ -514,15 +523,15 @@
 
     .category-tile-btn {
       position: absolute;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
       background-color: var(--btn-bg);
       color: var(--btn-text);
-      padding: 8px 26px;
+      padding: 9px 28px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       white-space: nowrap;
       transition: var(--transition);
@@ -533,7 +542,7 @@
     }
 
     /* =========================================
-       6. BEST SELLERS — FUNDAL #F4F7F6 (SALVIE PAL)
+       6. BEST SELLERS — FUNDAL #F4F7F6
        ========================================= */
     .bestsellers-section {
       padding: 64px 0 74px;
@@ -680,7 +689,7 @@
     .carousel-arrow.next { left: -18px; }
 
     /* =========================================
-       7. SECȚIUNEA 5 — BANNER STUDIO
+       7. SECȚIUNEA 5 — נעים להכיר, צחית (`Baby_textile_products_studio_banner.jpg`)
        ========================================= */
     .story-section {
       position: relative;
@@ -945,9 +954,13 @@
     /* =========================================
        RESPONSIVE
        ========================================= */
+    @media (max-width: 1280px) {
+      .hero-media { left: 0; }
+      .hero-media img { transform: scale(1.14); }
+      .hero-content { max-width: 410px; padding-inline-start: 16px; }
+    }
+
     @media (max-width: 1180px) {
-      .hero-card { height: 550px; }
-      .hero-content { padding: 40px 48px 40px 24px; }
       .story-content { max-width: 360px; }
     }
 
@@ -958,26 +971,27 @@
     }
 
     @media (max-width: 960px) {
-      .hero-card {
+      .hero-section {
         height: auto;
         flex-direction: column-reverse;
       }
       .hero-media {
         position: relative;
+        left: 0;
         width: 100%;
         height: auto;
       }
       .hero-media img {
         width: 100%;
         height: auto;
-        object-fit: contain;
+        transform: none;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
-      .hero-card::before { display: none; }
       .hero-content {
         max-width: 100%;
-        width: 100%;
-        padding: 30px 24px 36px;
         text-align: center;
+        padding: 36px 0;
       }
       .hero-subtitle { margin-inline: auto; }
       .hero-ctas { justify-content: center; }
@@ -1106,23 +1120,21 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION — FULL WIDTH CU `New_Hero.jpg` -->
     <section class="hero-section">
-      <div class="hero-container">
-        <div class="hero-card">
-          <div class="hero-media">
-            <img src="hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
-          </div>
+      <div class="hero-media">
+        <img src="New_Hero.jpg" alt="רכות שמתחילה מהיום הראשון - צחית" />
+      </div>
 
-          <div class="hero-content">
-            <span class="hero-eyebrow">צחית · TEXTILE</span>
-            <h1 class="hero-title">רכות שמתחילה מהיום הראשון</h1>
-            <p class="hero-subtitle">טקסטיל איכותי לתינוקות – לחנויות ולמשווקים</p>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-eyebrow">צחית · TEXTILE</span>
+          <h1 class="hero-title">רכות שמתחילה מהיום הראשון</h1>
+          <p class="hero-subtitle">טקסטיל איכותי לתינוקות – לחנויות ולמשווקים</p>
 
-            <div class="hero-ctas">
-              <a href="#bestsellers" class="btn btn-primary">לרכישה והנמכרים ביותר</a>
-              <a href="#categories" class="btn btn-outline">לקטלוג המוצרים</a>
-            </div>
+          <div class="hero-ctas">
+            <a href="#bestsellers" class="btn btn-primary">לרכישה והנמכרים ביותר</a>
+            <a href="#categories" class="btn btn-outline">לקטלוג המוצרים</a>
           </div>
         </div>
       </div>
@@ -1161,9 +1173,9 @@
       </div>
     </section>
 
-    <!-- SECȚIUNEA 3: CATEGORII — 3x2 PĂTRATE, TITLU PE POZĂ + BUTON לרכישה -->
+    <!-- SECȚIUNEA 3: CATEGORII — CARDURI MAI MARI (`New category 1..6.jpeg`) -->
     <section class="categories-section" id="categories">
-      <div class="container">
+      <div class="categories-container">
         <div class="section-header-row">
           <h2 class="section-title">קנייה לפי קטגוריה</h2>
           <a href="#catalog-full" class="browse-all-link">לכל הקטגוריות</a>
@@ -1171,37 +1183,37 @@
 
         <div class="categories-grid">
           <a href="#bestsellers" class="category-tile">
-            <img src="New_categoy 1.jpeg" alt="בגדי תינוקות" />
+            <img src="New category 1.jpeg" alt="בגדי תינוקות" />
             <span class="category-tile-title">בגדי תינוקות</span>
             <span class="category-tile-btn">לרכישה</span>
           </a>
 
           <a href="#bestsellers" class="category-tile">
-            <img src="New_categoy 2.jpeg" alt="שמיכות" />
+            <img src="New category 2.jpeg" alt="שמיכות" />
             <span class="category-tile-title">שמיכות</span>
             <span class="category-tile-btn">לרכישה</span>
           </a>
 
           <a href="#bestsellers" class="category-tile">
-            <img src="New_categoy 3.jpeg" alt="מצעים וסדינים" />
+            <img src="New category 3.jpeg" alt="מצעים וסדינים" />
             <span class="category-tile-title">מצעים וסדינים</span>
             <span class="category-tile-btn">לרכישה</span>
           </a>
 
           <a href="#bestsellers" class="category-tile">
-            <img src="New_categoy 4.jpeg" alt="מגבות ורחצה" />
+            <img src="New category 4.jpeg" alt="מגבות ורחצה" />
             <span class="category-tile-title">מגבות ורחצה</span>
             <span class="category-tile-btn">לרכישה</span>
           </a>
 
           <a href="#bestsellers" class="category-tile">
-            <img src="New_categoy 5.jpeg" alt="הנקה" />
+            <img src="New category 5.jpeg" alt="הנקה" />
             <span class="category-tile-title">הנקה</span>
             <span class="category-tile-btn">לרכישה</span>
           </a>
 
           <a href="#bestsellers" class="category-tile">
-            <img src="New_categoy 6.jpeg" alt="חיתולי בד" />
+            <img src="New category 6.jpeg" alt="חיתולי בד" />
             <span class="category-tile-title">חיתולי בד</span>
             <span class="category-tile-btn">לרכישה</span>
           </a>
@@ -1352,7 +1364,7 @@
       </div>
     </section>
 
-    <!-- SECȚIUNEA 5: נעים להכיר, צחית -->
+    <!-- SECȚIUNEA 5: נעים להכיר, צחית — CU `Baby_textile_products_studio_banner.jpg` -->
     <section class="story-section">
       <div class="story-bg-wrap">
         <img
